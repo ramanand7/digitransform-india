@@ -1,0 +1,23 @@
+.banner { padding: 100px 0; position: relative; overflow: hidden; }
+.bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(135deg, #081a3d 0%, #0f2a5e 50%, #1a1a4e 100%); }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+.orb1 { position: absolute; top: -120px; right: -80px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(245,130,13,0.15) 0%, transparent 65%); border-radius: 50%; }
+.orb2 { position: absolute; bottom: -100px; left: -80px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(26,60,110,0.6) 0%, transparent 65%); border-radius: 50%; }
+.content { position: relative; z-index: 1; text-align: center; max-width: 640px; margin: 0 auto; padding: 0 16px; }
+.headline { font-size: clamp(28px, 5vw, 52px); font-weight: 800; color: white; line-height: 1.1; margin-bottom: 18px; letter-spacing: -0.03em; }
+.headline span { background: linear-gradient(135deg, #f5820d, #ff9f2e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.sub { font-size: clamp(14px, 1.8vw, 17px); color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 36px; }
+.actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.waBtn { background: #25D366 !important; border-color: #25D366 !important; color: white !important; }
+.trust { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.trust span { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 500; }
+
+@media (max-width: 640px) {
+  .banner { padding: 72px 0; }
+  .actions { flex-direction: column; gap: 10px; }
+  .actions a, .actions button { width: 100%; max-width: 340px; }
+  .trust { flex-direction: column; gap: 10px; }
+}
+@media (max-width: 380px) {
+  .trust { display: none; }
+}

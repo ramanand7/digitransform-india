@@ -1,0 +1,33 @@
+.card { background: white; border-radius: 22px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-md); }
+.header { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); padding: 28px 36px; }
+.clientBadge { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.clientInitials { width: 48px; height: 48px; background: var(--accent); border-radius: 13px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 16px; color: white; flex-shrink: 0; }
+.clientName { font-family: var(--font-display); font-weight: 700; font-size: clamp(15px, 2vw, 18px); color: white; }
+.clientIndustry { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.body { display: grid; grid-template-columns: 1fr 1fr; }
+.col { padding: 32px 36px; display: flex; flex-direction: column; gap: 24px; }
+.col:first-child { border-right: 1px solid var(--border); }
+.block h4, .results h4 { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary); margin-bottom: 10px; }
+.block p { font-size: clamp(13px, 1.4vw, 15px); color: var(--text-secondary); line-height: 1.7; }
+.results ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.results li { display: flex; align-items: flex-start; gap: 9px; font-size: clamp(13px, 1.4vw, 15px); color: var(--text-primary); font-weight: 500; line-height: 1.4; }
+.resultDot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.quote { background: #fffbf5; border-radius: 14px; padding: 20px; }
+.quote blockquote { font-size: clamp(13px, 1.4vw, 15px); color: var(--text-primary); line-height: 1.75; font-style: italic; margin: 8px 0; }
+.quote cite { font-size: 13px; color: var(--text-secondary); font-weight: 600; font-style: normal; }
+.footer { padding: 20px 36px; border-top: 1px solid var(--border); background: var(--off-white); }
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: 1fr; }
+  .col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  .col { padding: 24px 24px; gap: 20px; }
+  .header { padding: 22px 24px; }
+  .footer { padding: 18px 24px; }
+}
+@media (max-width: 480px) {
+  .col { padding: 20px 16px; }
+  .header { padding: 18px 16px; }
+  .footer { padding: 16px; }
+}
+
+.sectionHead { text-align: center; margin-bottom: 48px; }

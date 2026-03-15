@@ -1,0 +1,127 @@
+/* =============================================
+   GLOBAL STYLES — DigiTransform India
+   Fully responsive: 320px → 1440px+
+============================================= */
+
+:root {
+  --navy: #0f2a5e;
+  --navy-light: #1a3c6e;
+  --navy-dark: #081a3d;
+  --accent: #f5820d;
+  --accent-light: #ff9f2e;
+  --accent-dark: #d96b00;
+  --green: #16a349;
+  --white: #ffffff;
+  --off-white: #f8fafc;
+  --light-grey: #f1f5f9;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --section-py: 96px;
+  --container-max: 1200px;
+  --container-px: 24px;
+  --shadow-sm: 0 1px 3px rgba(15,42,94,0.08);
+  --shadow-md: 0 4px 24px rgba(15,42,94,0.10);
+  --shadow-lg: 0 16px 48px rgba(15,42,94,0.14);
+  --shadow-xl: 0 24px 64px rgba(15,42,94,0.18);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.4s;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+@media (max-width: 1024px) { :root { --section-py: 80px; } }
+@media (max-width: 768px)  { :root { --section-py: 64px; --container-px: 20px; } }
+@media (max-width: 480px)  { :root { --section-py: 52px; --container-px: 16px; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  word-break: break-word;
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--light-grey); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 3px; }
+h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: break-word; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; height: auto; }
+button { font-family: inherit; }
+
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-px); width: 100%; }
+.section { padding: var(--section-py) 0; }
+.section-alt { background: var(--off-white); }
+
+.section-title { font-size: clamp(22px, 4vw, 44px); font-weight: 800; color: var(--text-primary); margin-bottom: 16px; line-height: 1.15; }
+.section-title span { color: var(--accent); }
+.section-subtitle { font-size: clamp(14px, 2vw, 17px); color: var(--text-secondary); max-width: 560px; line-height: 1.7; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--accent); border-radius: 1px; flex-shrink: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px; border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  cursor: pointer; border: none; transition: all var(--duration) var(--ease);
+  text-decoration: none; white-space: nowrap; position: relative; overflow: hidden;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px;
+}
+.btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.12); opacity: 0; transition: opacity 0.2s; }
+.btn:hover::after { opacity: 1; }
+.btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 4px 16px rgba(245,130,13,0.35); }
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,130,13,0.45); }
+.btn-secondary { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); }
+.btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+.btn-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+.btn-lg { padding: 16px 32px; font-size: 16px; border-radius: 10px; min-height: 54px; }
+
+@media (max-width: 480px) {
+  .btn { padding: 12px 18px; font-size: 14px; }
+  .btn-lg { padding: 14px 22px; font-size: 15px; }
+}
+
+.card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: all var(--duration) var(--ease); }
+.card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+@keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.whatsapp-float {
+  position: fixed; bottom: 28px; right: 24px; z-index: 999;
+  width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45); cursor: pointer;
+  transition: all 0.3s var(--ease); text-decoration: none;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.6); }
+.whatsapp-float::before { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; background: #25D366; animation: pulse-ring 2s ease-out infinite; }
+
+.mobile-call-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 998;
+  background: var(--navy-dark); padding: 13px 20px;
+  align-items: center; justify-content: center; gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.mobile-call-bar a { color: white; font-weight: 600; font-size: 15px; font-family: var(--font-body); }
+
+@media (max-width: 768px) {
+  .mobile-call-bar { display: flex; }
+  .whatsapp-float  { bottom: 74px; right: 16px; width: 52px; height: 52px; }
+}
+@media (max-width: 480px) {
+  .whatsapp-float { right: 12px; }
+}
